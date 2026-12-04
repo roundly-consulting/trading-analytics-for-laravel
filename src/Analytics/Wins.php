@@ -37,16 +37,17 @@ class Wins implements AnalyticsInterface
 
         static::calculateRatios($wins->global, $wins->closed->global, $ratio->global);
 
+        // A key that reads as an integer (a currency '0') is an int array key: cast it back.
         foreach ($wins->closed->perPair as $pair => $closed) {
-            static::calculateRatios($wins->perPair[$pair] ?? null, $closed, $ratio->forPair($pair));
+            static::calculateRatios($wins->perPair[$pair] ?? null, $closed, $ratio->forPair((string) $pair));
         }
 
         foreach ($wins->closed->perBaseCurrency as $baseCurrency => $closed) {
-            static::calculateRatios($wins->perBaseCurrency[$baseCurrency] ?? null, $closed, $ratio->forBaseCurrency($baseCurrency));
+            static::calculateRatios($wins->perBaseCurrency[$baseCurrency] ?? null, $closed, $ratio->forBaseCurrency((string) $baseCurrency));
         }
 
         foreach ($wins->closed->perQuoteCurrency as $quoteCurrency => $closed) {
-            static::calculateRatios($wins->perQuoteCurrency[$quoteCurrency] ?? null, $closed, $ratio->forQuoteCurrency($quoteCurrency));
+            static::calculateRatios($wins->perQuoteCurrency[$quoteCurrency] ?? null, $closed, $ratio->forQuoteCurrency((string) $quoteCurrency));
         }
     }
 

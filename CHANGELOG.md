@@ -6,6 +6,10 @@ All notable changes to `trading-analytics-for-laravel` are documented in this fi
 
 ## Unreleased
 
+### Fixed
+
+- A currency symbol that reads as an integer (`0`, `1`) no longer stops the win ratio with a `TypeError`.
+
 ## 2.0.0 - 2026-11-07
 
 ### Changed

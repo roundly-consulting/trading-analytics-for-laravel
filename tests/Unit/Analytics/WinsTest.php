@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\LazyCollection;
 use RoundlyConsulting\TradingAnalytics\Analytics;
 use RoundlyConsulting\TradingAnalytics\DataTransferObjects\Results\Wins;
+use RoundlyConsulting\TradingAnalytics\DataTransferObjects\Trade;
 
 it('correctly returns number of winning trades after calculation', function (LazyCollection $trades) {
     $analytics = new Analytics($trades);
@@ -236,3 +237,16 @@ it('correctly returns number of winning btc trades after calculation', function 
             ],
         ]);
 })->with('btc-buys');
+
+it('computes the win ratio for currency symbols that read as integers', function (): void {
+    // PHP turns the array key '0' into the integer 0, which a string parameter refused.
+    $analytics = Analytics::for(LazyCollection::make([
+        Trade::make('0', '1', '10', '11', '1', 'buy', '2024-01-01 10:00:00', null, '2024-01-01 11:00:00'),
+        Trade::make('1', '0', '10', '9', '1', 'buy', '2024-01-01 12:00:00', null, '2024-01-01 13:00:00'),
+    ]))->calculate();
+
+    expect($analytics->wins?->winRatio->forBaseCurrency('0')->total->toString())->toBe('1.00')
+        ->and($analytics->wins?->winRatio->forBaseCurrency('1')->total->toString())->toBe('0.00')
+        ->and($analytics->wins?->winRatio->forQuoteCurrency('0')->total->toString())->toBe('0.00')
+        ->and($analytics->wins?->winRatio->forQuoteCurrency('1')->total->toString())->toBe('1.00');
+});
