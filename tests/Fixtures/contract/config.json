@@ -1,0 +1,126 @@
+{
+    "scale": [
+        {
+            "input": null,
+            "value": 10
+        },
+        {
+            "input": "",
+            "value": 10
+        },
+        {
+            "input": "   ",
+            "value": 10
+        },
+        {
+            "input": "8",
+            "value": 8
+        },
+        {
+            "input": " 8 ",
+            "value": 8
+        },
+        {
+            "input": "08",
+            "value": 8
+        },
+        {
+            "input": "+8",
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.scale] must be an integer, [+8] given."
+        },
+        {
+            "input": "0",
+            "value": 0
+        },
+        {
+            "input": "-1",
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.scale] must be at least 0, [-1] given."
+        },
+        {
+            "input": "ten",
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.scale] must be an integer, [ten] given."
+        },
+        {
+            "input": "10.5",
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.scale] must be an integer, [10.5] given."
+        },
+        {
+            "input": "1e1",
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.scale] must be an integer, [1e1] given."
+        },
+        {
+            "input": 8,
+            "value": 8
+        },
+        {
+            "input": 0,
+            "value": 0
+        },
+        {
+            "input": -3,
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.scale] must be at least 0, [-3] given."
+        },
+        {
+            "input": 10,
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.scale] must be an integer, [10.0] given."
+        },
+        {
+            "input": true,
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.scale] must be an integer, [true] given."
+        }
+    ],
+    "win_rate_period": [
+        {
+            "input": null,
+            "value": "daily"
+        },
+        {
+            "input": "",
+            "value": "daily"
+        },
+        {
+            "input": " ",
+            "value": "daily"
+        },
+        {
+            "input": "daily",
+            "value": "daily"
+        },
+        {
+            "input": "weekly",
+            "value": "weekly"
+        },
+        {
+            "input": "monthly",
+            "value": "monthly"
+        },
+        {
+            "input": "Weekly",
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.win_rate_period] must be one of [daily, weekly, monthly], [Weekly] given."
+        },
+        {
+            "input": " weekly",
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.win_rate_period] must be one of [daily, weekly, monthly], [ weekly] given."
+        },
+        {
+            "input": "yearly",
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.win_rate_period] must be one of [daily, weekly, monthly], [yearly] given."
+        },
+        {
+            "input": "DAILY",
+            "error": "InvalidConfigurationException",
+            "message": "Configuration value [trading-analytics.win_rate_period] must be one of [daily, weekly, monthly], [DAILY] given."
+        }
+    ]
+}

@@ -47,15 +47,26 @@ final class TradeDatasets
      */
     public static function golden(string $name): LazyCollection
     {
+        return Trade::collect(self::rows($name));
+    }
+
+    /**
+     * The rows of one golden-vector dataset, in the `Trade::fromArray()` shape — what the
+     * contract fixtures hand the Rust twin as input.
+     *
+     * @return list<array<string, string|null>>
+     */
+    public static function rows(string $name): array
+    {
         return match ($name) {
-            'tiny' => Trade::collect(self::tiny()),
-            'single-trade' => Trade::collect(self::singleTrade()),
-            'all-winners' => Trade::collect(self::allWinners()),
-            'mixed-signs' => Trade::collect(self::mixedSigns()),
-            'zero-variance-gain' => Trade::collect(self::zeroVarianceGain()),
-            'zero-variance-loss' => Trade::collect(self::zeroVarianceLoss()),
-            'no-realized-trades' => Trade::collect(self::noRealizedTrades()),
-            'random-2500' => Trade::collect(LazyCollection::make(static fn (): Generator => self::randomRows(2500))),
+            'tiny' => self::tiny(),
+            'single-trade' => self::singleTrade(),
+            'all-winners' => self::allWinners(),
+            'mixed-signs' => self::mixedSigns(),
+            'zero-variance-gain' => self::zeroVarianceGain(),
+            'zero-variance-loss' => self::zeroVarianceLoss(),
+            'no-realized-trades' => self::noRealizedTrades(),
+            'random-2500' => iterator_to_array(self::randomRows(2500), false),
         };
     }
 

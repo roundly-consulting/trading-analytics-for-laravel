@@ -1,0 +1,1488 @@
+{
+    "trades": [
+        {
+            "name": "valid",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"495.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.30\"}}"
+        },
+        {
+            "name": "sell",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "sell",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"sell\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"-500.0000000000\",\"net\":\"-505.0000000000\"},\"roi\":{\"gross\":\"-3.33\",\"net\":\"-3.37\"}}"
+        },
+        {
+            "name": "open",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": null
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":null,\"commission\":\"5.0000000000\",\"is_realized\":false,\"is_open\":true,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"495.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.30\"}}"
+        },
+        {
+            "name": "no-commission",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": null,
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":null,\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"500.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.33\"}}"
+        },
+        {
+            "name": "commission-absent",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":null,\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"500.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.33\"}}"
+        },
+        {
+            "name": "close-absent",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":null,\"commission\":\"5.0000000000\",\"is_realized\":false,\"is_open\":true,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"495.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.30\"}}"
+        },
+        {
+            "name": "integers",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": 30000,
+                "close_price": 31000,
+                "size": 2,
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": 0,
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"2.0000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"0.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"2000.0000000000\",\"net\":\"2000.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.33\"}}"
+        },
+        {
+            "name": "floats",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": 0.5,
+                "close_price": 0.75,
+                "size": 1000.25,
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": 0.1,
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"0.5000000000\",\"close_price\":\"0.7500000000\",\"size\":\"1000.2500000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"0.1000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"250.0625000000\",\"net\":\"249.9625000000\"},\"roi\":{\"gross\":\"50.00\",\"net\":\"49.98\"}}"
+        },
+        {
+            "name": "exponents",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "1.5e-14",
+                "close_price": "2e-14",
+                "size": "3E+5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"0.000000000000015\",\"close_price\":\"0.00000000000002\",\"size\":\"300000.0000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"0.000000001500000\",\"net\":\"-4.999999998500000\"},\"roi\":{\"gross\":\"33.33\",\"net\":\"-111111111077.78\"}}"
+        },
+        {
+            "name": "huge",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "1e300",
+                "close_price": "2e300",
+                "size": "1e-900",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0000000000\",\"close_price\":\"2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0000000000\",\"size\":\"0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"net\":\"-4.999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"},\"roi\":{\"gross\":\"100.00\",\"net\":\"-499999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999900.00\"}}"
+        },
+        {
+            "name": "many-decimals",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "0.00001",
+                "close_price": "0.000011",
+                "size": "0.000001",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"0.0000100000\",\"close_price\":\"0.0000110000\",\"size\":\"0.0000010000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"0.000000000001\",\"net\":\"-4.999999999999\"},\"roi\":{\"gross\":\"10.00\",\"net\":\"-49999999999990.00\"}}"
+        },
+        {
+            "name": "wide-scale",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "1.1",
+                "close_price": "31000",
+                "size": "0.12345678901234567890",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"1.1000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.12345678901234567890\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"3827.02465691480246565321\",\"net\":\"3822.02465691480246565321\"},\"roi\":{\"gross\":\"2818081.82\",\"net\":\"2814400.00\"}}"
+        },
+        {
+            "name": "zero-close",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "0",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"0.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"-15000.0000000000\",\"net\":\"-15005.0000000000\"},\"roi\":{\"gross\":\"-100.00\",\"net\":\"-100.03\"}}"
+        },
+        {
+            "name": "negative-commission",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "-2.5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"-2.5000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"502.5000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.35\"}}"
+        },
+        {
+            "name": "padded",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": " 100 ",
+                "close_price": "31000",
+                "size": "\t1\n",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"100.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"1.0000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"30900.0000000000\",\"net\":\"30895.0000000000\"},\"roi\":{\"gross\":\"30900.00\",\"net\":\"30895.00\"}}"
+        },
+        {
+            "name": "offset-times",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01T10:00:00+02:00",
+                "commission": "5",
+                "close_time": "2026-01-01T09:30:00Z"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-01 09:30:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"495.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.30\"}}"
+        },
+        {
+            "name": "micro-times",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00.123456",
+                "commission": "5",
+                "close_time": "2026-01-01 10:00:01.5"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-01 10:00:01\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"495.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.30\"}}"
+        },
+        {
+            "name": "date-only",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01",
+                "commission": "5",
+                "close_time": "2026-01-02"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 00:00:00\",\"close_time\":\"2026-01-02 00:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"495.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.30\"}}"
+        },
+        {
+            "name": "unix",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "@1767261600",
+                "commission": "5",
+                "close_time": "@1767348000"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"495.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.30\"}}"
+        },
+        {
+            "name": "t-separator",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01T10:00",
+                "commission": "5",
+                "close_time": "2026-01-01T10:00:59"
+            },
+            "value": "{\"base_currency\":\"BTC\",\"quote_currency\":\"USD\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-01 10:00:59\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"495.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.30\"}}"
+        },
+        {
+            "name": "missing-base",
+            "row": {
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade is missing the required 'base_currency' field."
+        },
+        {
+            "name": "null-size",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": null,
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade is missing the required 'size' field."
+        },
+        {
+            "name": "missing-open-time",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade is missing the required 'open_time' field."
+        },
+        {
+            "name": "blank-base",
+            "row": {
+                "base_currency": "  \u0000",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's base currency must be a non-empty currency symbol."
+        },
+        {
+            "name": "blank-quote",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's quote currency must be a non-empty currency symbol."
+        },
+        {
+            "name": "int-currency",
+            "row": {
+                "base_currency": 5,
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's 'base_currency' field must be a string; got int."
+        },
+        {
+            "name": "bool-price",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": true,
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's 'open_price' field must be a number or numeric string; got bool."
+        },
+        {
+            "name": "array-size",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": [
+                    1
+                ],
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's 'size' field must be a number or numeric string; got array."
+        },
+        {
+            "name": "object-commission",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": {
+                    "amount": 1
+                },
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's 'commission' field must be a number or numeric string; got array."
+        },
+        {
+            "name": "float-direction",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": 1.5,
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's 'direction' field must be 'buy', 'sell' or a string-backed enum; got float."
+        },
+        {
+            "name": "int-time",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": 1767261600,
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's 'open_time' field must be a date string or DateTimeInterface; got int."
+        },
+        {
+            "name": "bad-direction",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "long",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "'long' is not a valid trade direction; expected one of: buy, sell."
+        },
+        {
+            "name": "upper-direction",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "BUY",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "'BUY' is not a valid trade direction; expected one of: buy, sell."
+        },
+        {
+            "name": "close-before-open",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2025-12-31 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's close time cannot be before its open time."
+        },
+        {
+            "name": "zero-size",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's size must be greater than 0; got '0.0000000000'."
+        },
+        {
+            "name": "negative-size",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "-1",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's size must be greater than 0; got '-1.0000000000'."
+        },
+        {
+            "name": "tiny-size",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "1e-1001",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's size must be greater than 0; got '0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'."
+        },
+        {
+            "name": "zero-open",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "0.0000000000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's open price must be greater than 0; got '0.0000000000'."
+        },
+        {
+            "name": "negative-close",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "-0.01",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidTradeException",
+            "message": "A trade's close price cannot be negative; got '-0.0100000000'."
+        },
+        {
+            "name": "garbage-price",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "abc",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidNumericOperationException",
+            "message": "The value [abc] is not numeric and cannot be used in a numeric operation."
+        },
+        {
+            "name": "huge-exponent",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "1e1001",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidNumericOperationException",
+            "message": "The value [1e1001] is too large to expand into a decimal; exponents above 1000 are not supported."
+        },
+        {
+            "name": "bad-time",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "not a date",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "error": "InvalidFormatException"
+        },
+        {
+            "name": "unicode",
+            "row": {
+                "base_currency": "ÉTH",
+                "quote_currency": "€/",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "value": "{\"base_currency\":\"\\u00c9TH\",\"quote_currency\":\"\\u20ac\\/\",\"open_price\":\"30000.0000000000\",\"close_price\":\"31000.0000000000\",\"size\":\"0.5000000000\",\"direction\":\"buy\",\"open_time\":\"2026-01-01 10:00:00\",\"close_time\":\"2026-01-02 10:00:00\",\"commission\":\"5.0000000000\",\"is_realized\":true,\"is_open\":false,\"pnl\":{\"gross\":\"500.0000000000\",\"net\":\"495.0000000000\"},\"roi\":{\"gross\":\"3.33\",\"net\":\"3.30\"}}"
+        }
+    ],
+    "returns": [
+        {
+            "name": "valid",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "results": [
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.0333333333"
+                },
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "3.33"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "0.0330000000"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "3.30"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.0333333333"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "3.33"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "0.0330000000"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "3.30"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.0333333333"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "3.33"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "0.0330000000"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "3.30"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.03333333333333333333"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "3.33"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "0.03300000000000000000"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "3.30"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.0333333333333333333333333333333333333333"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "3.33"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "0.0330000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "3.30"
+                }
+            ]
+        },
+        {
+            "name": "sell",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "sell",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "results": [
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "-0.0333333333"
+                },
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "-3.33"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-0.0336666666"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-3.37"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "-0.0333333333"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "-3.33"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-0.0336666666"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-3.37"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "-0.0333333333"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "-3.33"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-0.0336666666"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-3.37"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "-0.03333333333333333333"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "-3.33"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-0.03366666666666666666"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-3.37"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "-0.0333333333333333333333333333333333333333"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "-3.33"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-0.0336666666666666666666666666666666666666"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-3.37"
+                }
+            ]
+        },
+        {
+            "name": "many-decimals",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "0.00001",
+                "close_price": "0.000011",
+                "size": "0.000001",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "results": [
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.1000000000"
+                },
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "10.00"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-499999999999.9000000000"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-49999999999990.00"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.1000000000"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "10.00"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-499999999999.9000000000"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-49999999999990.00"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.1000000000"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "10.00"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-499999999999.9000000000"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-49999999999990.00"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.10000000000000000000"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "10.00"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-499999999999.90000000000000000000"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-49999999999990.00"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.1000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "10.00"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-499999999999.9000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-49999999999990.00"
+                }
+            ]
+        },
+        {
+            "name": "zero-close",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "0",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "results": [
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "-1.0000000000"
+                },
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "-100.00"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-1.0003333333"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-100.03"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "-1.0000000000"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "-100.00"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-1.0003333333"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-100.03"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "-1.0000000000"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "-100.00"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-1.0003333333"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-100.03"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "-1.00000000000000000000"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "-100.00"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-1.00033333333333333333"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-100.03"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "-1.0000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "-100.00"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-1.0003333333333333333333333333333333333333"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-100.03"
+                }
+            ]
+        },
+        {
+            "name": "huge",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "1e300",
+                "close_price": "2e300",
+                "size": "1e-900",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "results": [
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "100.00"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-4999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-499999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999900.00"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "100.00"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-4999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-499999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999900.00"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "100.00"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-4999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-499999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999900.00"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "100.00"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-4999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-499999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999900.00"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "100.00"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "-4999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "-499999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999900.00"
+                }
+            ]
+        },
+        {
+            "name": "negative-commission",
+            "row": {
+                "base_currency": "BTC",
+                "quote_currency": "USD",
+                "open_price": "30000",
+                "close_price": "31000",
+                "size": "0.5",
+                "direction": "buy",
+                "open_time": "2026-01-01 10:00:00",
+                "commission": "-2.5",
+                "close_time": "2026-01-02 10:00:00"
+            },
+            "results": [
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.0333333333"
+                },
+                {
+                    "scale": null,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "3.33"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "0.0335000000"
+                },
+                {
+                    "scale": null,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "3.35"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.0333333333"
+                },
+                {
+                    "scale": 0,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "3.33"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "0.0335000000"
+                },
+                {
+                    "scale": 0,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "3.35"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.0333333333"
+                },
+                {
+                    "scale": 4,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "3.33"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "0.0335000000"
+                },
+                {
+                    "scale": 4,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "3.35"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.03333333333333333333"
+                },
+                {
+                    "scale": 20,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "3.33"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "0.03350000000000000000"
+                },
+                {
+                    "scale": 20,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "3.35"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": false,
+                    "roi": "0.0333333333333333333333333333333333333333"
+                },
+                {
+                    "scale": 40,
+                    "net": false,
+                    "percentage": true,
+                    "roi": "3.33"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": false,
+                    "roi": "0.0335000000000000000000000000000000000000"
+                },
+                {
+                    "scale": 40,
+                    "net": true,
+                    "percentage": true,
+                    "roi": "3.35"
+                }
+            ]
+        }
+    ]
+}
