@@ -632,6 +632,18 @@ it('pins the analytics reports', function (): void {
             $row('ETH', 'USD', '10', '11', '1', 'buy', '2024-01-31T23:59:59.999999Z', '2024-02-01 00:00:00'),
         ],
         'frequency-units' => $frequencyUnits,
+        'sub-unit-losses' => [
+            $row('BTC', 'USD', '100', '110', '1', 'buy', '2024-01-01 10:00:00', '2024-01-01 11:00:00'),
+            $row('BTC', 'USD', '100', '99.999', '1', 'buy', '2024-01-02 10:00:00', '2024-01-02 11:00:00'),
+        ],
+        // Zone-less times on DST changes: each row is a gap or a fold in one of the case zones.
+        'dst-changes' => [
+            $row('XRP', 'USD', '10', '11', '1', 'buy', '2024-03-10 01:30:00', '2024-03-10 02:30:00'),
+            $row('ADA', 'USD', '10', '11', '1', 'buy', '2024-03-31 01:30:00', '2024-03-31 02:30:00'),
+            $row('BTC', 'USD', '10', '11', '1', 'buy', '2024-04-07 01:30:00', '2024-04-07 02:30:00'),
+            $row('ETH', 'USD', '10', '9', '1', 'buy', '2024-10-27 01:30:00', '2024-10-27 02:30:00'),
+            $row('SOL', 'USD', '10', '11', '1', 'sell', '2024-11-03 00:30:00', '2024-11-03 01:30:00'),
+        ],
     ];
 
     $cases = [];
@@ -655,6 +667,10 @@ it('pins the analytics reports', function (): void {
     $case('offsets-and-micros@bratislava-weekly', 'offsets-and-micros', ['period' => 'weekly', 'timezone' => 'Europe/Bratislava']);
     $case('mixed-signs@new-york', 'mixed-signs', ['timezone' => 'America/New_York']);
     $case('zone-less-close@bratislava', 'zone-less-close', ['timezone' => 'Europe/Bratislava']);
+    $case('sub-unit-losses@scale-2', 'sub-unit-losses', ['scale' => 2]);
+    $case('dst-changes@bratislava', 'dst-changes', ['timezone' => 'Europe/Bratislava']);
+    $case('dst-changes@new-york', 'dst-changes', ['timezone' => 'America/New_York']);
+    $case('dst-changes@sydney', 'dst-changes', ['timezone' => 'Australia/Sydney']);
     $case('mixed-signs@only-profit-factor', 'mixed-signs', ['only' => ['ProfitFactor']]);
     $case('mixed-signs@only-wins-streaks', 'mixed-signs', ['only' => ['Wins', 'Streaks']]);
     $case('mixed-signs@only-frequency', 'mixed-signs', ['only' => ['TradingFrequency']]);

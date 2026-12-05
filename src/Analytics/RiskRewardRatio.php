@@ -72,6 +72,12 @@ class RiskRewardRatio implements AnalyticsInterface
         $profit = $analytics->realizedProfitAndLoss->grossProfits->total->cloneWithScale(self::WORK_SCALE);
         $loss = $analytics->realizedProfitAndLoss->grossLosses->total->cloneWithScale(self::WORK_SCALE)->abs();
 
+        // Losses each below one unit of the run scale total zero there: no ratio, as the profit
+        // factor reads it, instead of a division by zero failing the whole run.
+        if ($loss->isZero()) {
+            return;
+        }
+
         $result->value->set(
             $profit->multiply($result->losingTrades)->divide($loss->multiply($result->winningTrades)),
         );

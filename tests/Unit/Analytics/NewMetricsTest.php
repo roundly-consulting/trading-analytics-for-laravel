@@ -159,3 +159,25 @@ it('folds each realized return into running sums instead of storing it', functio
         ->and($result->sumOfSquaredShortfalls->toRawString())->toBe('0.00362500000000000000')
         ->and(get_object_vars($result))->not->toHaveKey('returns');
 });
+
+it('reads a zero risk-reward ratio when every loss is below one unit of the scale', function () {
+    // The 0.001 loss is 0.00 at scale 2: the ratio's divisor is zero, which used to fail the run.
+    $make = fn (string $close, int $day): Trade => Trade::make(
+        baseCurrency: 'BTC',
+        quoteCurrency: 'USD',
+        openPrice: '100',
+        closePrice: $close,
+        size: '1',
+        direction: Direction::BUY,
+        openTime: Carbon::create(2024, 1, $day, 12),
+        closeTime: Carbon::create(2024, 1, $day, 13),
+    );
+
+    $analytics = Analytics::make(new LazyCollection([$make('110', 1), $make('99.999', 2)]))->scale(2)->calculate();
+
+    expect($analytics->riskRewardRatio->toArray())->toBe([
+        'value' => '0.0000',
+        'average_win' => '10.00',
+        'average_loss' => '0.00',
+    ]);
+});
