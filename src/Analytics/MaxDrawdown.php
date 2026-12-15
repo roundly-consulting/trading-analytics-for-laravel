@@ -42,7 +42,9 @@ class MaxDrawdown implements SequentialAnalyticsInterface
             // first was zero (a crash past the non-zero guard), and any other was skewed.
             if ($result->peak->isPositiveNonZero()) {
                 $result->percentage->set(
-                    $drawdown->cloneWithScale(self::WORK_SCALE)
+                    // At the peak's own scale when finer: a peak below 1e-20 read as zero at
+                    // the work scale and failed the run with a division by zero.
+                    $drawdown->cloneWithScale(max(self::WORK_SCALE, $result->peak->getScale()))
                         ->divide(value: $result->peak, immutable: true)
                         ->multiply(value: 100),
                 );

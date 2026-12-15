@@ -10,6 +10,7 @@ All notable changes to `trading-analytics-for-laravel` are documented in this fi
 
 - A currency symbol that reads as an integer (`0`, `1`) no longer stops the win ratio with a `TypeError`.
 - The risk-reward ratio reads 0 instead of failing the whole run with a division by zero when every loss is below one unit of the run scale.
+- The max-drawdown percentage divides at the peak's own scale when it is finer than 20 decimals, so a peak below 1e-20 no longer fails the run with a division by zero.
 
 ## 2.0.0 - 2026-11-07
 

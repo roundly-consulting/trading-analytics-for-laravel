@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\Carbon;
 use Illuminate\Support\LazyCollection;
 use RoundlyConsulting\TradingAnalytics\Analytics;
+use RoundlyConsulting\TradingAnalytics\Analytics\MaxDrawdown;
 use RoundlyConsulting\TradingAnalytics\DataTransferObjects\NumericValueAsString;
 use RoundlyConsulting\TradingAnalytics\DataTransferObjects\Results\RiskAdjustedReturns;
 use RoundlyConsulting\TradingAnalytics\DataTransferObjects\Trade;
@@ -180,4 +181,25 @@ it('reads a zero risk-reward ratio when every loss is below one unit of the scal
         'average_win' => '10.00',
         'average_loss' => '0.00',
     ]);
+});
+
+it('divides the drawdown percentage at the peak\'s scale, so a peak below 1e-20 still counts', function () {
+    $make = fn (string $close, int $day): Trade => new Trade(
+        baseCurrency: 'BTC',
+        quoteCurrency: 'USD',
+        openPrice: new NumericValueAsString('1', 25),
+        closePrice: new NumericValueAsString($close, 25),
+        size: new NumericValueAsString('1', 25),
+        direction: Direction::BUY,
+        openTime: Carbon::create(2024, 1, $day, 12),
+        closeTime: Carbon::create(2024, 1, $day, 13),
+    );
+
+    $analytics = Analytics::make(new LazyCollection([
+        $make('1.0000000000000000000001', 1), // peak 1e-22
+        $make('0.5', 2),
+    ]))->scale(25)->only([MaxDrawdown::class])->calculate();
+
+    expect($analytics->maxDrawdown->toArray()['value'])->toBe('0.5000000000000000000000000')
+        ->and($analytics->maxDrawdown->toArray()['percentage'])->toBe('500000000000000000000000.0000');
 });
